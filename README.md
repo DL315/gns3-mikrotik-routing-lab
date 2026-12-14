@@ -1,4 +1,4 @@
-# Network-Lab
+# Network-Lab 1
 # CCNA-Style Network Lab: GNS3 + MikroTik CHR
 A virtual lab built in GNS3 to practise routing fundamentals: IP addressing, static routing, and OSPF.
 
@@ -62,14 +62,31 @@ Cisco Equivalent =
 
 Add a static route on R1 to reach the 192.168.2.0/24 subnet (R2's LAN) via the next hop 10.0.0.2 (R2's ether1 address)
 
-`[admin@R2] > ip route add dst-address=192.168.1.0/24 gateway=10.0.0.1` (Cisco Equivalent = `enable`, `configure terminal`, `ip route 192.168.1.0 255.255.255.0 10.0.0.1`)
+`[admin@R2] > ip route add dst-address=192.168.1.0/24 gateway=10.0.0.1`
+
+Cisco Equivalent = 
+`enable`
+`configure terminal`
+`ip route 192.168.1.0 255.255.255.0 10.0.0.1`
+
 Add a static route on R2 to reach the 192.168.1.0/24 subnet (R1's LAN) via the next hop 10.0.0.1 (R1's ether1 address)
 
 ## Step 3 Dynamic Route (Using OSPF)
-R1> /routing ospf instance add name=default version=2 router-id=1.1.1.1 (Cisco Equivalent = `router ospf 1`, 'network 10.0.0.0
+R1> /routing ospf instance add name=default version=2 router-id=1.1.1.1
+Cisco Equivalent = 
+`router ospf 1`
+`router-id 1.1.1.1`
+
 R1> /routing ospf area add name=backbone area-id=0.0.0.0 instance=default
 R1> /routing ospf interface-template add area=backbone networks=10.0.0.0/30
+Cisco Equivalent = 
+`network 10.0.0.0 0.0.0.3 area 0`
+*network command takes wildcard mask - inverse of subnet mask
+
 R1> /routing ospf interface-template add area=backbone networks=192.168.1.0/24 passive
+Cisco Equivalent =
+`network 192.168.1.0 0.0.0.255 area 0`
+`passive-interface g0/2` g0/2 is equivalent to e1 on diagram
 
 R2> /routing ospf instance add name=default version=2 router-id=2.2.2.2
 R2> /routing ospf area add name=backbone area-id=0.0.0.0 instance=default
