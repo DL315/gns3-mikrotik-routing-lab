@@ -3,7 +3,7 @@
 A virtual lab built in GNS3 to practise routing fundamentals: IP addressing, static routing, and OSPF.
 
 ## Topology
-![Topology](images/topology.png)
+![Topology](images/lab1topology.png)
 
 ## Tools
 - GNS3 2.2.x with GNS3 VM (VirtualBox, macOS)
