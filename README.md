@@ -54,11 +54,12 @@ Set PC2's ip address (192.168.2.10) with a /24 subnet mask and its default gatew
 
 ## Step 2 Static Route
 `[admin@R1] > ip route add dst-address=192.168.2.0/24 gateway=10.0.0.2` 
-[Cisco Equivalent = 
+
+Cisco Equivalent = 
 `R1>enable` 
 `R1#configure terminal`
 `R1(config)#ip route 192.168.2.0 255.255.255.0 10.0.0.2`
-]
+
 Add a static route on R1 to reach the 192.168.2.0/24 subnet (R2's LAN) via the next hop 10.0.0.2 (R2's ether1 address)
 
 `[admin@R2] > ip route add dst-address=192.168.1.0/24 gateway=10.0.0.1` (Cisco Equivalent = `enable`, `configure terminal`, `ip route 192.168.1.0 255.255.255.0 10.0.0.1`)
