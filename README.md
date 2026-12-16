@@ -160,11 +160,12 @@ Cisco Equivalent =\
 ## Step 4 Verification
 
 **Check for R1 configuration**\
--ether1, ether2 and the loopback (lo) are running; ether3 and ether4 are unused
--Addresses match the plan: 10.0.0.1/30 on ether1 (link to R2), 192.168.1.1/24 on ether2 (LAN)
--DAc routes (distance 0) are the directly connected networks
--DAo route to 192.168.2.0/24 (distance 110) was learned via OSPF from R2 through next hop 10.0.0.2
--OSPF neighbor is R2 (router-id 2.2.2.2) in state Full
+- ether1, ether2 and the loopback (lo) are running; ether3 and ether4 are unused
+- Addresses match the plan: 10.0.0.1/30 on ether1 (link to R2), 192.168.1.1/24 on ether2 (LAN)
+- DAc routes (distance 0) are the directly connected networks
+- DAo route to 192.168.2.0/24 (distance 110) was learned via OSPF from R2 through next hop 10.0.0.2
+- OSPF neighbor is R2 (router-id 2.2.2.2) in state Full
+
 ![Verification](images/r1output.png)
 
 **Check for R2 configuration**
@@ -173,12 +174,15 @@ Cisco Equivalent =\
 - DAc routes (distance 0) are the directly connected networks
 - DAo route to 192.168.1.0/24 (distance 110) was learned via OSPF from R1 through next hop 10.0.0.1
 - OSPF neighbor is R1 (router-id 1.1.1.1) in state Full
+
 ![Verification](images/r2output.png)
 
 **Test ping from PC1 to PC2 to confirm connectivity**
+
 ![Verification](images/pc1output.png)
 
 **Test ping from PC2 to PC1 to confirm connectivity**
+
 ![Verification](images/pc2output.png)
 
 
