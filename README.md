@@ -23,11 +23,11 @@ A virtual lab built in GNS3 to practise routing fundamentals: IP addressing, sta
 | /ip address add address=192.168.1.0/24 interface=ether1 | ip address 192.168.1.0 255.255.255.0 | Sets the IP address |
 | /ip route add dst-address=192.168.2.0/24 gateway=10.0.0.2 | ip route 192.168.2.0 255.255.255.0 10.0.0.2 | Creates static route |
 | /routing ospf instance add name=default version=2 router-id=1.1.1.1 | `router ospf 1` and `router-id 1.1.1.1` | Create OSPF Area 1 and router id 1 |
-| 
 
 ## Step 1
 ### R1 configuration
 **Set the router name to R1**
+
 `[admin@R1] > /system identity set name=R1` 
 
 Cisco Equivalent =\
@@ -86,12 +86,12 @@ Cisco Equivalent =\
 `R2(config-if)#no shutdown`
 
 ### Virtual PCs configuration
-`PC1> ip 192.168.1.10/24 192.168.1.1`
+`PC1> ip 192.168.1.10/24 192.168.1.1`\
 `PC1> save`
 
 **Set PC1's ip address (192.168.1.10) with a /24 subnet mask and its default gateway (192.168.1.1), save the configuration to persist after restart**
 
-`PC2> ip 192.168.2.10/24 192.168.2.1`
+`PC2> ip 192.168.2.10/24 192.168.2.1`\
 `PC2> save`
 
 **Set PC2's ip address (192.168.2.10) with a /24 subnet mask and its default gateway (192.168.2.1), save the configuration to persist after restart**
