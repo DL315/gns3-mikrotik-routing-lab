@@ -135,12 +135,12 @@ Cisco Equivalent =\
 **Enable OSPF on interfaces that falls inside 10.0.0.0/30 range**
 
 Cisco Equivalent =\
-`R1(config-router)#network 10.0.0.0 0.0.0.3 area 0`\
+`R1(config-router)#network 10.0.0.0 0.0.0.3 area 0`
 
 * network command here takes wildcard mask - inverse of subnet mask
 * MikroTik defines the area as a named object, and area-id 0.0.0.0 is what makes it the backbone area (area 0).
 
-**Enable OSPF on interfaces that falls inside 192.168.1.0/24 range. Passive interfaces advertise the network but don't send hellos, which blocks OSPF neighbours to form within LAN (used for interfaces that go toward end devices, not routers)**
+**Enable OSPF on interfaces that falls inside 192.168.1.0/24 range. Passive interfaces advertise the network but don't send hellos, which blocks OSPF neighbours from forming within LAN (used for interfaces that go toward end devices, not routers)**
 
 `[admin@R1] > /routing ospf interface-template add area=backbone networks=192.168.1.0/24 passive`
 
