@@ -35,49 +35,53 @@ Cisco Equivalent =\
 Set the router name to R1
 
 `[admin@R1] > /ip address add address=10.0.0.1/30 interface=ether1` 
-Cisco Equivalent =
-`R1>enable`
-`R1#configure terminal`
-`R1(config)#int g0/1`
-`R1(config-if)#ip address 10.0.0.1 255.255.255.252`
+
+Cisco Equivalent =\
+`R1>enable`\
+`R1#configure terminal`\
+`R1(config)#int g0/1`\
+`R1(config-if)#ip address 10.0.0.1 255.255.255.252`\
 `R1(config-if)#no shutdown` *required for Cisco while MikroTik Does not
 
 Assigned ip address 10.0.0.1 manually to the interface ether1 (On the diagram e0 is ether1)
 
 `[admin@R1] > /ip address add address=192.168.1.1/24 interface=ether2`
-Cisco Equivalent =
-`R1>enable`
-`R1#configure terminal`
-`R1(config)#int g0/2`
-`R1(config-if)#ip address 192.168.1.1 255.255.255.0`
+
+Cisco Equivalent =\
+`R1>enable`\
+`R1#configure terminal`\
+`R1(config)#int g0/2`\
+`R1(config-if)#ip address 192.168.1.1 255.255.255.0`\
 `R1(config-if)#no shutdown`
 
 Assigned ip address 192.168.1.1 manually to the interface ether2 (On the diagram e1 is ether2)
 
 # R2 configuration
 `[admin@R2] > /system identity set name=R2` 
-Cisco Equivalent = 
+
+Cisco Equivalent =\
 `R2>hostname R2`
 
 Set the router name to R2
 
 `[admin@R2] > /ip address add address=10.0.0.2/30 interface=ether1`
-Cisco Equivalent = 
-`R2>enable`
-`R2#configure terminal`
-`R2(config)#int g0/1`
-`R2(config-if)#ip address 10.0.0.2 255.255.255.252`
+
+Cisco Equivalent =\
+`R2>enable`\
+`R2#configure terminal`\
+`R2(config)#int g0/1`\
+`R2(config-if)#ip address 10.0.0.2 255.255.255.252`\
 `R2(config-if)#no shutdown`
 
 Assigned ip address 10.0.0.2 manually to the interface ether1 (On the diagram e0 is ether1)
 
 `[admin@R2] > /ip address add address=192.168.2.1/24 interface=ether2`
 
-Cisco Equivalent = 
-`R2>enable`
-`R2#configure terminal`
-`R2(config)#int g0/2`
-`R2(config-if)#ip address 192.168.2.1 255.255.255.0`
+Cisco Equivalent =\
+`R2>enable`\
+`R2#configure terminal`\
+`R2(config)#int g0/2`\
+`R2(config-if)#ip address 192.168.2.1 255.255.255.0`\
 `R2(config-if)#no shutdown`
 
 Assigned ip address 192.168.2.1 manually to the interface ether2 (On the diagram e1 is ether2)
