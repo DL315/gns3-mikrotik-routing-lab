@@ -27,12 +27,13 @@ A virtual lab built in GNS3 to practise routing fundamentals: IP addressing, sta
 
 ## Step 1
 ### R1 configuration
+**Set the router name to R1**
 `[admin@R1] > /system identity set name=R1` 
 
 Cisco Equivalent =\
 `R1>hostname R1`
 
-**Set the router name to R1**
+**Assigned ip address 10.0.0.1 manually to the interface ether1 (On the diagram e0 is ether1)**
 
 `[admin@R1] > /ip address add address=10.0.0.1/30 interface=ether1` 
 
@@ -43,7 +44,7 @@ Cisco Equivalent =\
 `R1(config-if)#ip address 10.0.0.1 255.255.255.252`\
 `R1(config-if)#no shutdown` *required for Cisco while MikroTik Does not
 
-**Assigned ip address 10.0.0.1 manually to the interface ether1 (On the diagram e0 is ether1)**
+**Assigned ip address 192.168.1.1 manually to the interface ether2 (On the diagram e1 is ether2)**
 
 `[admin@R1] > /ip address add address=192.168.1.1/24 interface=ether2`
 
@@ -54,15 +55,15 @@ Cisco Equivalent =\
 `R1(config-if)#ip address 192.168.1.1 255.255.255.0`\
 `R1(config-if)#no shutdown`
 
-**Assigned ip address 192.168.1.1 manually to the interface ether2 (On the diagram e1 is ether2)**
-
 ### R2 configuration
+**Set the router name to R2**
+
 `[admin@R2] > /system identity set name=R2` 
 
 Cisco Equivalent =\
 `R2>hostname R2`
 
-**Set the router name to R2**
+**Assigned ip address 10.0.0.2 manually to the interface ether1 (On the diagram e0 is ether1)**
 
 `[admin@R2] > /ip address add address=10.0.0.2/30 interface=ether1`
 
@@ -73,7 +74,7 @@ Cisco Equivalent =\
 `R2(config-if)#ip address 10.0.0.2 255.255.255.252`\
 `R2(config-if)#no shutdown`
 
-**Assigned ip address 10.0.0.2 manually to the interface ether1 (On the diagram e0 is ether1)**
+**Assigned ip address 192.168.2.1 manually to the interface ether2 (On the diagram e1 is ether2)**
 
 `[admin@R2] > /ip address add address=192.168.2.1/24 interface=ether2`
 
@@ -83,8 +84,6 @@ Cisco Equivalent =\
 `R2(config)#int g0/2`\
 `R2(config-if)#ip address 192.168.2.1 255.255.255.0`\
 `R2(config-if)#no shutdown`
-
-**Assigned ip address 192.168.2.1 manually to the interface ether2 (On the diagram e1 is ether2)**
 
 ### Virtual PCs configuration
 `PC1> ip 192.168.1.10/24 192.168.1.1`
@@ -133,12 +132,15 @@ Cisco Equivalent =\
 `[admin@R1] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=default`\
 `[admin@R1] > /routing ospf interface-template add area=backbone networks=10.0.0.0/30`
 
+**Enable OSPF on interfaces that falls inside 10.0.0.0/30 range**
+
 Cisco Equivalent =\
 `R1(config-router)#network 10.0.0.0 0.0.0.3 area 0`\
 
 * network command here takes wildcard mask - inverse of subnet mask
 * MikroTik defines the area as a named object, and area-id 0.0.0.0 is what makes it the backbone area (area 0).
-**Enable OSPF on interfaces that falls inside 10.0.0.0/30 range**
+
+**Enable OSPF on interfaces that falls inside 192.168.1.0/24 range. Passive interfaces advertise the network but don't send hellos, which blocks OSPF neighbours to form within LAN (used for interfaces that go toward end devices, not routers)**
 
 `[admin@R1] > /routing ospf interface-template add area=backbone networks=192.168.1.0/24 passive`
 
@@ -147,9 +149,8 @@ Cisco Equivalent =\
 `R1(config-router)#passive-interface g0/2`
 
 *g0/2 is equivalent to e1 on diagram
-**Enable OSPF on interfaces that falls inside 192.168.1.0/24 range. Passive interfaces advertise the network but don't send hellos, which blocks OSPF neighbours to form within LAN (used for interfaces that go toward end devices, not routers)**
 
-# R2 Configuration
+### R2 Configuration
 
 `[admin@R2] > /routing ospf instance add name=default version=2 router-id=2.2.2.2`\
 `[admin@R2] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=default`\
@@ -163,9 +164,9 @@ Cisco Equivalent =\
 `/ip route print`\
 `/routing ospf neighbor print`
 
-PC1> ping 192.168.2.10
-
 **Test ping from PC1 to PC2 to check for connectivity**
+
+PC1> ping 192.168.2.10
 
 
 
