@@ -128,7 +128,7 @@ Cisco Equivalent =\
 `R1(config)#router ospf 1`\
 `R1(config-router)#router-id 1.1.1.1`
 
-** Get into OSPF configuration mode and set the router OSPF process-ID (locally significant) to 1. Give the OSPF router a unique router-id of 1.1.1.1 for the other OSPF routers to identify this router. **
+**Get into OSPF configuration mode and set the router OSPF process-ID (locally significant) to 1. Give the OSPF router a unique router-id of 1.1.1.1 for the other OSPF routers to identify this router.**
 
 `[admin@R1] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=default`\
 `[admin@R1] > /routing ospf interface-template add area=backbone networks=10.0.0.0/30`
@@ -138,7 +138,7 @@ Cisco Equivalent =\
 
 * network command here takes wildcard mask - inverse of subnet mask
 * MikroTik defines the area as a named object, and area-id 0.0.0.0 is what makes it the backbone area (area 0).
-** Enable OSPF on interfaces that falls inside 10.0.0.0/30 range **
+**Enable OSPF on interfaces that falls inside 10.0.0.0/30 range**
 
 `[admin@R1] > /routing ospf interface-template add area=backbone networks=192.168.1.0/24 passive`
 
@@ -147,7 +147,7 @@ Cisco Equivalent =\
 `R1(config-router)#passive-interface g0/2`
 
 *g0/2 is equivalent to e1 on diagram
-** Enable OSPF on interfaces that falls inside 192.168.1.0/24 range. Passive interfaces advertise the network but don't send hellos, which blocks OSPF neighbours to form within LAN (used for interfaces that go toward end devices, not routers)
+**Enable OSPF on interfaces that falls inside 192.168.1.0/24 range. Passive interfaces advertise the network but don't send hellos, which blocks OSPF neighbours to form within LAN (used for interfaces that go toward end devices, not routers)**
 
 # R2 Configuration
 
@@ -165,7 +165,7 @@ Cisco Equivalent =\
 
 PC1> ping 192.168.2.10
 
-** Test ping from PC1 to PC2 to check for connectivity **
+**Test ping from PC1 to PC2 to check for connectivity**
 
 
 
