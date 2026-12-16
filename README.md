@@ -8,4 +8,4 @@ Completed labs are listed below. I add new ones as I build them.
 
 | Lab | Topics | Tools |
 |---|---|---|
-| [Lab 01: Static Routing and OSPF](lab-01-ospf-static) | IP addressing, static routes, OSPF | GNS3, MikroTik CHR |
+| [Lab 01: Static Routing and OSPF](lab-01-static-routing-ospf) | IP addressing, static routes, OSPF | GNS3, MikroTik CHR |
