@@ -26,13 +26,13 @@ A virtual lab built in GNS3 to practise routing fundamentals: IP addressing, sta
 | 
 
 ## Step 1
-# R1 configuration
+### R1 configuration
 `[admin@R1] > /system identity set name=R1` 
 
 Cisco Equivalent =\
 `R1>hostname R1`
 
-Set the router name to R1
+**Set the router name to R1**
 
 `[admin@R1] > /ip address add address=10.0.0.1/30 interface=ether1` 
 
@@ -43,7 +43,7 @@ Cisco Equivalent =\
 `R1(config-if)#ip address 10.0.0.1 255.255.255.252`\
 `R1(config-if)#no shutdown` *required for Cisco while MikroTik Does not
 
-Assigned ip address 10.0.0.1 manually to the interface ether1 (On the diagram e0 is ether1)
+**Assigned ip address 10.0.0.1 manually to the interface ether1 (On the diagram e0 is ether1)**
 
 `[admin@R1] > /ip address add address=192.168.1.1/24 interface=ether2`
 
@@ -54,15 +54,15 @@ Cisco Equivalent =\
 `R1(config-if)#ip address 192.168.1.1 255.255.255.0`\
 `R1(config-if)#no shutdown`
 
-Assigned ip address 192.168.1.1 manually to the interface ether2 (On the diagram e1 is ether2)
+**Assigned ip address 192.168.1.1 manually to the interface ether2 (On the diagram e1 is ether2)**
 
-# R2 configuration
+### R2 configuration
 `[admin@R2] > /system identity set name=R2` 
 
 Cisco Equivalent =\
 `R2>hostname R2`
 
-Set the router name to R2
+**Set the router name to R2**
 
 `[admin@R2] > /ip address add address=10.0.0.2/30 interface=ether1`
 
@@ -73,7 +73,7 @@ Cisco Equivalent =\
 `R2(config-if)#ip address 10.0.0.2 255.255.255.252`\
 `R2(config-if)#no shutdown`
 
-Assigned ip address 10.0.0.2 manually to the interface ether1 (On the diagram e0 is ether1)
+**Assigned ip address 10.0.0.2 manually to the interface ether1 (On the diagram e0 is ether1)**
 
 `[admin@R2] > /ip address add address=192.168.2.1/24 interface=ether2`
 
@@ -84,56 +84,61 @@ Cisco Equivalent =\
 `R2(config-if)#ip address 192.168.2.1 255.255.255.0`\
 `R2(config-if)#no shutdown`
 
-Assigned ip address 192.168.2.1 manually to the interface ether2 (On the diagram e1 is ether2)
+**Assigned ip address 192.168.2.1 manually to the interface ether2 (On the diagram e1 is ether2)**
 
-# Virtual PCs configuration
+### Virtual PCs configuration
 `PC1> ip 192.168.1.10/24 192.168.1.1`
 `PC1> save`
-Set PC1's ip address (192.168.1.10) with a /24 subnet mask and its default gateway (192.168.1.1), save the configuration to persist after restart
+
+**Set PC1's ip address (192.168.1.10) with a /24 subnet mask and its default gateway (192.168.1.1), save the configuration to persist after restart**
 
 `PC2> ip 192.168.2.10/24 192.168.2.1`
 `PC2> save`
-Set PC2's ip address (192.168.2.10) with a /24 subnet mask and its default gateway (192.168.2.1), save the configuration to persist after restart
+
+**Set PC2's ip address (192.168.2.10) with a /24 subnet mask and its default gateway (192.168.2.1), save the configuration to persist after restart**
 
 * Default gateway is important here as PC can only reach its own subnet but not other LAN without it
 
 ## Step 2 Static Route
-# R1 Configuration
+### R1 Configuration
 `[admin@R1] > /ip route add dst-address=192.168.2.0/24 gateway=10.0.0.2` 
 
-Cisco Equivalent = 
-`R1>enable` 
-`R1#configure terminal`
+Cisco Equivalent =\
+`R1>enable`\
+`R1#configure terminal`\
 `R1(config)#ip route 192.168.2.0 255.255.255.0 10.0.0.2`
 
-Add a static route on R1 to reach the 192.168.2.0/24 subnet (R2's LAN) via the next hop 10.0.0.2 (R2's ether1 address)
+**Add a static route on R1 to reach the 192.168.2.0/24 subnet (R2's LAN) via the next hop 10.0.0.2 (R2's ether1 address)**
 
-# R2 Configuration
+### R2 Configuration
 `[admin@R2] > ip route add dst-address=192.168.1.0/24 gateway=10.0.0.1`
 
-Cisco Equivalent = 
-`R1>enable`
-`R1#configure terminal`
+Cisco Equivalent =\
+`R1>enable`\
+`R1#configure terminal`\
 `R1(config)#ip route 192.168.1.0 255.255.255.0 10.0.0.1`
 
-Add a static route on R2 to reach the 192.168.1.0/24 subnet (R1's LAN) via the next hop 10.0.0.1 (R1's ether1 address)
+**Add a static route on R2 to reach the 192.168.1.0/24 subnet (R1's LAN) via the next hop 10.0.0.1 (R1's ether1 address)**
 
 ## Step 3 Dynamic Route (Using OSPF)
-# R1 Configuration
+### R1 Configuration
 `[admin@R1] > /routing ospf instance add name=default version=2 router-id=1.1.1.1`
-Cisco Equivalent = 
-`R1(config)#router ospf 1`
+
+Cisco Equivalent =\
+`R1(config)#router ospf 1`\
 `R1(config)#router-id 1.1.1.1`
 
 `[admin@R1] > /routing ospf area add name=backbone area-id=0.0.0.0 instance=default`
-`[admin@R1] >  /routing ospf interface-template add area=backbone networks=10.0.0.0/30`
-Cisco Equivalent = 
-`R1(config)#network 10.0.0.0 0.0.0.3 area 0`
+`[admin@R1] > /routing ospf interface-template add area=backbone networks=10.0.0.0/30`
+
+Cisco Equivalent =\
+`R1(config)#network 10.0.0.0 0.0.0.3 area 0`\
 *network command takes wildcard mask - inverse of subnet mask
 
 `[admin@R1] > /routing ospf interface-template add area=backbone networks=192.168.1.0/24 passive`
-Cisco Equivalent =
-`R1(config)#network 192.168.1.0 0.0.0.255 area 0`
+
+Cisco Equivalent =\
+`R1(config)#network 192.168.1.0 0.0.0.255 area 0`\
 `R1(config)#passive-interface g0/2` g0/2 is equivalent to e1 on diagram
 
 # R2 Configuration
