@@ -28,7 +28,7 @@ A virtual lab built in GNS3 to practise routing fundamentals: IP addressing, sta
 ## Step 1
 # R1 configuration
 `[admin@R1] > /system identity set name=R1` 
-Cisco Equivalent =
+  Cisco Equivalent =
 `R1>hostname R1`
 
 Set the router name to R1
